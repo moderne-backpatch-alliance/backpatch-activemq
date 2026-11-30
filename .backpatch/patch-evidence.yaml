@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.1.8.1-backpatch-00001
+release: 6.1.8.1-backpatch-00002
 baseline: v6.1.8+backpatch.baseline
 fixes:
   - cve: CVE-2025-66168
@@ -13,7 +13,7 @@ fixes:
       - org.apache.activemq:activemq-all
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
-    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00001 (backpatch-activemq@dcd1330..0665cb1).
+    note: Carried from 6.1.8.1-backpatch-00001; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00001 (backpatch-activemq@dcd1330..0665cb1).
   - cve: CVE-2026-40046
     upstream_fix_url: https://github.com/apache/activemq/compare/f6b062fff00df031a2766873a250a9f7f9ca9697~1...9340ccfe44e18ad6bf2278d71ef955ff866a5942
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40046
@@ -24,12 +24,24 @@ fixes:
       - org.apache.activemq:activemq-all
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
-    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00001 (backpatch-activemq@dcd1330..0665cb1).
+    note: Carried from 6.1.8.1-backpatch-00001; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00001 (backpatch-activemq@dcd1330..0665cb1).
+  - cve: CVE-2026-34197
+    upstream_fix_url: https://github.com/apache/activemq/commit/25b43176617f67feca9d68187a1ef25db65ebc07
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34197
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/6a01925~1...6be7ffd
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00002 (backpatch-activemq@6a01925..6be7ffd).
 tests:
-  commit: 0665cb103ba206a58e65072fc0f46a89837ef370
-  command: mvn -B -T1 -pl activemq-mqtt,activemq-all,activemq-osgi,activemq-rar -am -Dossindex.skip=true -Drat.skip=true -Dtest=org/apache/activemq/transport/mqtt/**/*Test,!**/PahoMQTNioTTest -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true clean test
+  commit: 6be7ffd14f75e3334273ed6b3cf71ea251b216bd
+  command: mvn -B -T1 -pl activemq-mqtt,activemq-broker,activemq-unit-tests,activemq-all,activemq-osgi,activemq-rar,activemq-web-console -am -Dossindex.skip=true -Drat.skip=true -Dtest=org/apache/activemq/transport/mqtt/**/*Test,org/apache/activemq/broker/jmx/**/*Test,org/apache/activemq/jmx/**/*Test,!**/PahoMQTNioTTest -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: OpenJDK 17 (Zulu, azul/zulu-openjdk:17 container, linux/arm64), Apache Maven 3.9.16
-  report: activemq-mqtt-6.1.8.1-backpatch-00001-tests.zip
-  report_sha256: 18c538e55c9a9cb4ab5b4fe707d60e5a52d4a6af747d51fc36a8849e2f97dd17
+  report: activemq-broker-6.1.8.1-backpatch-00002-tests.zip
+  report_sha256: fa914cae48db644300ddadbeee74ac35e5ce1a026e8d6a55dc67bce303db4a3e
   result: pass
-  note: 595 tests at the patch commit, 4 of them skipped by the suite, 0 failed, 0 errors.
+  note: 711 tests at the patch commit, 4 of them skipped by the suite, 0 failed, 0 errors.
