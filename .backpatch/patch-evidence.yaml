@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.1.8.1-backpatch-00014
+release: 6.1.8.1-backpatch-00015
 baseline: v6.1.8+backpatch.baseline
 fixes:
   - cve: CVE-2025-66168
@@ -182,12 +182,24 @@ fixes:
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
-    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00014 (backpatch-activemq@287e951..12a1886). The activemq-all and activemq-osgi sources jars of this line hold only those modules' own sources; Central's 6.1.8 sources jars bundle every module's sources.
+    note: Carried from 6.1.8.1-backpatch-00014; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00014 (backpatch-activemq@287e951..12a1886). The activemq-all and activemq-osgi sources jars of this line hold only those modules' own sources; Central's 6.1.8 sources jars bundle every module's sources.
+  - cve: CVE-2026-54475
+    upstream_fix_url: https://github.com/apache/activemq/commit/225dcb649c5994463df12549a3f4eb9f6c509b34
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54475
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/f84f9ad~1...e291cf1
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00015 (backpatch-activemq@f84f9ad..e291cf1).
 tests:
-  commit: 12a188673766c606208e00cbb6f943f6aa3c3e64
-  command: mvn -B -T1 -pl activemq-mqtt,activemq-broker,activemq-client,activemq-stomp,activemq-web,activemq-jdbc-store,activemq-web-console,activemq-amqp,activemq-unit-tests,activemq-http,activemq-all,activemq-osgi,activemq-rar -am -Dossindex.skip=true -Drat.skip=true -Dtest=org/apache/activemq/transport/mqtt/**/*Test,org/apache/activemq/broker/jmx/**/*Test,org/apache/activemq/jmx/**/*Test,org/apache/activemq/command/**/*Test,org/apache/activemq/util/**/*Test,org/apache/activemq/ActiveMQConnectionMetaDataTest,**/JMSClientNioPlusSslTest,**/JMSClientSslTest,**/JMSClientAutoNioPlusSslTest,**/MQTTNIOSSLTest,**/MQTTAutoNioSslTest,**/StompNIOSSLTest,**/StompSslAuthTest,**/StompSslTest,**/StompAutoNioSslTest,**/StompAutoSslTest,**/AutoNIOSslTransportBrokerTest,**/AutoSslTransportBrokerTest,**/NIOSSLBasicTest,**/NIOSSLTransportBrokerTest,**/SslTransportBrokerTest,**/StompTest,**/FactoryFinderTest,**/ProtocolConverterTest,**/QueueBrowseServletTest,**/BrokerServiceTest,**/VMTransportFactoryTest,**/BrokerXmlConfigFromJNDITest,**/LdapNetworkConnectorTest,**/StompWireFormatFactoryTest,**/StompWSTransportTest,**/ViewUtilsTest,**/FrameSizeLimitedFilterInputStreamTest,**/MarshallingSupportTest,**/JMSInteroperabilityTest,**/MQTTTest,**/ActiveMQMessageFormatExceptionSelectorTest,!**/PahoMQTNioTTest -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true clean test
+  commit: e291cf15b08a2d40c29970e723a24225a74ee721
+  command: mvn -B -T1 -pl activemq-mqtt,activemq-broker,activemq-client,activemq-stomp,activemq-web,activemq-jdbc-store,activemq-web-console,activemq-amqp,activemq-unit-tests,activemq-http,activemq-all,activemq-osgi,activemq-rar -am -Dossindex.skip=true -Drat.skip=true -Dtest=org/apache/activemq/transport/mqtt/**/*Test,org/apache/activemq/broker/jmx/**/*Test,org/apache/activemq/jmx/**/*Test,org/apache/activemq/command/**/*Test,org/apache/activemq/util/**/*Test,org/apache/activemq/ActiveMQConnectionMetaDataTest,**/JMSClientNioPlusSslTest,**/JMSClientSslTest,**/JMSClientAutoNioPlusSslTest,**/MQTTNIOSSLTest,**/MQTTAutoNioSslTest,**/StompNIOSSLTest,**/StompSslAuthTest,**/StompSslTest,**/StompAutoNioSslTest,**/StompAutoSslTest,**/AutoNIOSslTransportBrokerTest,**/AutoSslTransportBrokerTest,**/NIOSSLBasicTest,**/NIOSSLTransportBrokerTest,**/SslTransportBrokerTest,**/StompTest,**/FactoryFinderTest,**/ProtocolConverterTest,**/QueueBrowseServletTest,**/BrokerServiceTest,**/VMTransportFactoryTest,**/BrokerXmlConfigFromJNDITest,**/LdapNetworkConnectorTest,**/StompWireFormatFactoryTest,**/StompWSTransportTest,**/ViewUtilsTest,**/FrameSizeLimitedFilterInputStreamTest,**/MarshallingSupportTest,**/JMSInteroperabilityTest,**/MQTTTest,**/ActiveMQMessageFormatExceptionSelectorTest,**/JmsTempDestinationTest,**/FailedSubscriptionCleanupTest,!**/PahoMQTNioTTest -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: OpenJDK 17 (Zulu, azul/zulu-openjdk:17 container, linux/arm64), Apache Maven 3.9.16
-  report: activemq-client-6.1.8.1-backpatch-00014-tests.zip
-  report_sha256: c4ce1678c6fab71a06e17fd62605fe0c3d9969585df7c74bea2b24778b36ddea
+  report: activemq-broker-6.1.8.1-backpatch-00015-tests.zip
+  report_sha256: 7fd39647c988ffeb0a434ba53bb9cc4667c8180079c3cd8437bf669df6e52c1b
   result: pass
-  note: 2405 tests at the patch commit, 25 of them skipped by the suite, 0 failed, 0 errors.
+  note: 2429 tests at the patch commit, 28 of them skipped by the suite, 0 failed, 0 errors.
