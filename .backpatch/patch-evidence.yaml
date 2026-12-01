@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.1.8.1-backpatch-00010
+release: 6.1.8.1-backpatch-00011
 baseline: v6.1.8+backpatch.baseline
 fixes:
   - cve: CVE-2025-66168
@@ -134,12 +134,24 @@ fixes:
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
-    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00010 (backpatch-activemq@d8e788c).
+    note: Carried from 6.1.8.1-backpatch-00010; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00010 (backpatch-activemq@d8e788c).
+  - cve: CVE-2026-49434
+    upstream_fix_url: https://github.com/apache/activemq/commit/c53570e25c09519984805465e8642972f948f593
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49434
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/ce7eb2d
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 6.1.8; fixed at 6.1.8.1-backpatch-00011 (backpatch-activemq@ce7eb2d).
 tests:
-  commit: d8e788cdcf893506eea6aa6800d6b4b14063034d
-  command: mvn -B -T1 -pl activemq-mqtt,activemq-broker,activemq-client,activemq-stomp,activemq-web,activemq-jdbc-store,activemq-web-console,activemq-unit-tests,activemq-amqp,activemq-all,activemq-osgi,activemq-rar -am -Dossindex.skip=true -Drat.skip=true -Dtest=org/apache/activemq/transport/mqtt/**/*Test,org/apache/activemq/broker/jmx/**/*Test,org/apache/activemq/jmx/**/*Test,org/apache/activemq/command/**/*Test,org/apache/activemq/util/**/*Test,org/apache/activemq/ActiveMQConnectionMetaDataTest,**/JMSClientNioPlusSslTest,**/JMSClientSslTest,**/JMSClientAutoNioPlusSslTest,**/MQTTNIOSSLTest,**/MQTTAutoNioSslTest,**/StompNIOSSLTest,**/StompSslAuthTest,**/StompSslTest,**/StompAutoNioSslTest,**/StompAutoSslTest,**/AutoNIOSslTransportBrokerTest,**/AutoSslTransportBrokerTest,**/NIOSSLBasicTest,**/NIOSSLTransportBrokerTest,**/SslTransportBrokerTest,**/StompTest,**/FactoryFinderTest,**/ProtocolConverterTest,**/QueueBrowseServletTest,**/BrokerServiceTest,**/VMTransportFactoryTest,**/BrokerXmlConfigFromJNDITest,!**/PahoMQTNioTTest -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true clean test
+  commit: ce7eb2d5fd02cf04eceb005403f1eb6dcd87881c
+  command: mvn -B -T1 -pl activemq-mqtt,activemq-broker,activemq-client,activemq-stomp,activemq-web,activemq-jdbc-store,activemq-web-console,activemq-unit-tests,activemq-amqp,activemq-all,activemq-osgi,activemq-rar -am -Dossindex.skip=true -Drat.skip=true -Dtest=org/apache/activemq/transport/mqtt/**/*Test,org/apache/activemq/broker/jmx/**/*Test,org/apache/activemq/jmx/**/*Test,org/apache/activemq/command/**/*Test,org/apache/activemq/util/**/*Test,org/apache/activemq/ActiveMQConnectionMetaDataTest,**/JMSClientNioPlusSslTest,**/JMSClientSslTest,**/JMSClientAutoNioPlusSslTest,**/MQTTNIOSSLTest,**/MQTTAutoNioSslTest,**/StompNIOSSLTest,**/StompSslAuthTest,**/StompSslTest,**/StompAutoNioSslTest,**/StompAutoSslTest,**/AutoNIOSslTransportBrokerTest,**/AutoSslTransportBrokerTest,**/NIOSSLBasicTest,**/NIOSSLTransportBrokerTest,**/SslTransportBrokerTest,**/StompTest,**/FactoryFinderTest,**/ProtocolConverterTest,**/QueueBrowseServletTest,**/BrokerServiceTest,**/VMTransportFactoryTest,**/BrokerXmlConfigFromJNDITest,**/LdapNetworkConnectorTest,!**/PahoMQTNioTTest -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: OpenJDK 17 (Zulu, azul/zulu-openjdk:17 container, linux/arm64), Apache Maven 3.9.16
-  report: activemq-broker-6.1.8.1-backpatch-00010-tests.zip
-  report_sha256: 36551f45ee25b685dacfefa0e5c2bf36453b1d4607739fadb713c9d7a6434a93
+  report: activemq-broker-6.1.8.1-backpatch-00011-tests.zip
+  report_sha256: fdbbff417971c96a3238346c6af185f7ad2a4b91d7c5de7b5c9a68a092e5fe1d
   result: pass
-  note: 2231 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
+  note: 2233 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
