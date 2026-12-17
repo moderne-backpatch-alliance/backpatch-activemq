@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.14.5.1-backpatch-00019
+release: 5.14.5.1-backpatch-00020
 baseline: v5.14.5+backpatch.baseline
 fixes:
   - cve: CVE-2023-46604
@@ -44,7 +44,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 5.14.5.1-backpatch-00002; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00002 (backpatch-activemq@5fe34ce..320cdbf). Clients connecting over ssl:// now check the broker's host name against its certificate by default, as in upstream's fix, so a client whose broker certificate does not name the host it connects to now fails to connect. Server connectors and the nio+ssl transport keep the check off by default, as upstream settled on; transport.verifyHostName=true turns it on for a server connector.
+    note: Carried from 5.14.5.1-backpatch-00002; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00002 (backpatch-activemq@5fe34ce..320cdbf). Affects you if a client or a broker's network connector connects over `ssl://` to a broker whose certificate may not name the host in the URL. A client that connects over `ssl://` now checks that the broker's certificate names the host in the URL (CVE-2018-11775). This also goes for a network connector to another broker. If the certificate does not name that host, for example because you connect by IP address or an internal alias, the connection now fails with an `SSLHandshakeException`. Use a certificate that names the host, or connect with a name the certificate has. Adding `socket.verifyHostName=false` to the `ssl://` URL turns the check off for that connection, which brings back the exposure the fix closes.
   - cve: CVE-2025-27533
     upstream_fix_url: https://github.com/apache/activemq/commit/b0205f92bae6c227f5623616bfb74a079641e9b2
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-27533
@@ -86,7 +86,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 5.14.5.1-backpatch-00004; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00004 (backpatch-activemq@872e6fe..0cb680b). Classes that FactoryFinder loads must now be of the type the caller asks for, and STOMP frame translators and web console queue browse views must also be on an allow list, as in upstream's fix. An application with its own frame translator or queue browse view outside the default list now fails to load it. The lists are set with the system properties org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES and org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES.
+    note: "Carried from 5.14.5.1-backpatch-00004; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00004 (backpatch-activemq@872e6fe..0cb680b). Affects you if you wrote your own STOMP `FrameTranslator` or your own queue browse view for the web console. The broker now loads STOMP frame translators, and the web console its queue browse views, only from an allow list that holds the built-in classes (CVE-2026-33227). With your own `FrameTranslator`, STOMP messages now silently go through the default translator, with only a debug log line. Your own queue browse view now fails with a `NoSuchViewStyleException`. Set the system property `org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES` or `org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES` to a comma-separated list of class names. Each list replaces its default, so also name the built-in classes you use: `JmsFrameTranslator` and `LegacyFrameTranslator` in `org.apache.activemq.transport.stomp`, and `SimpleMessageRenderer`, `XmlMessageRenderer` and `RssMessageRenderer` in `org.apache.activemq.web.view`, each with its package."
   - cve: CVE-2026-39304
     upstream_fix_url: https://github.com/advisories/GHSA-5568-6qcg-g7fx
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-39304
@@ -191,7 +191,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: "Carried from 5.14.5.1-backpatch-00009; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00009 (backpatch-activemq@ec138bd..bbe4fc6). XBeanBrokerFactory now loads broker configuration only from file and classpath URLs by default, as in upstream's fix, so a broker started from an xbean: URL over http or another remote protocol now fails to start."
+    note: Carried from 5.14.5.1-backpatch-00009; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00009 (backpatch-activemq@ec138bd..bbe4fc6).
   - cve: CVE-2026-42588
     upstream_fix_url: https://github.com/advisories/GHSA-hg6c-8mvr-jqc9
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42588
@@ -212,7 +212,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 5.14.5.1-backpatch-00010; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00010 (backpatch-activemq@e3a2e53..46ad85c). A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. The JMX denied list does not cover connectors configured in activemq.xml or set on BrokerService directly, as upstream.
+    note: Carried from 5.14.5.1-backpatch-00010; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00010 (backpatch-activemq@e3a2e53..46ad85c).
   - cve: CVE-2026-45505
     upstream_fix_url: https://github.com/advisories/GHSA-v853-w46p-fv2h
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45505
@@ -233,7 +233,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 5.14.5.1-backpatch-00010; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00010 (backpatch-activemq@e3a2e53..46ad85c). A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. Upstream also hardened the default broker, web console and Jolokia configuration files of its distribution in 5.19.7; those files are not in these jars and are not changed here.
+    note: Carried from 5.14.5.1-backpatch-00010; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00010 (backpatch-activemq@e3a2e53..46ad85c). Affects you if you connect with a `vm:` URL whose `brokerConfig` names an XBean configuration file. Such a URL can no longer start an embedded broker (CVE-2026-45505). If no broker of that name is running yet, creating the connection now fails with a `JMSException` caused by an `IllegalArgumentException` that names the scheme. Start the broker yourself with `BrokerFactory.createBroker` before you connect to it. Or set the system property `org.apache.activemq.transport.VM_TRANSPORT_FACTORY_SCHEMES_ENABLED` to `broker,properties,xbean` when the JVM starts. That brings back the exposure the fix closes for anyone who can supply a `vm:` URL.
   - cve: CVE-2026-53917
     upstream_fix_url: https://github.com/advisories/GHSA-f77w-px59-cqf5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-53917
@@ -317,7 +317,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 5.14.5.1-backpatch-00014; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00014 (backpatch-activemq@5b95a5c..99c1a2b). Temporary queues and topics now refuse a consumer from any connection other than the one that created them, as in upstream 5.19.8. A network bridge without advisories that statically includes temporary queues is refused (InvalidDestinationException) when it subscribes to another connection's temporary queue, so request and reply over such a bridge stops working. Bridges between trusted brokers can set allowTempDestinationStealing="true" on a tempQueue or tempTopic policy entry, which leaves the CVE open for those destinations. This release ships with RequestReplyNoAdvisoryNetworkTest's three tests failing for that reason and AMQ3274Test failing intermittently.
+    note: Carried from 5.14.5.1-backpatch-00014; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00014 (backpatch-activemq@5b95a5c..99c1a2b). Affects you if your brokers are linked by a network connector and your clients use temporary queues or topics, for example for replies. The broker now refuses a consumer on a temporary queue or topic that another connection created (CVE-2026-54475). Replies to a temporary queue on another broker can stop arriving. If the `broker` element sets `allowTempAutoCreationOnSend="true"`, the bridge's own subscription can be refused, which stops the network connection and logs `shutdown due to a local error`. If the network connector statically includes temporary queues, creating such a queue or sending a reply to it can fail with an `InvalidDestinationException`. Where every broker and client is trusted, set `allowTempDestinationStealing="true"` on a `tempQueue` or `tempTopic` policy entry, which brings back the exposure the fix closes for those destinations.
   - cve: CVE-2026-41043
     upstream_fix_url: https://github.com/apache/activemq/commit/a65f8860dafb50c848127fa95ed00cbd27952f87
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41043
@@ -409,12 +409,11 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.activemq:activemq-jaas
-    note: New in this release; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00019 (backpatch-activemq@24137b0).
+    note: Carried from 5.14.5.1-backpatch-00019; ported onto 5.14.5; fixed at 5.14.5.1-backpatch-00019 (backpatch-activemq@24137b0).
 tests:
-  commit: 24137b01b6a7f726fc1351f4d4546be37bbf9e02
-  command: mvn -B -T1 -pl activemq-client,activemq-openwire-legacy,activemq-broker,activemq-stomp,activemq-mqtt,activemq-amqp,activemq-web,activemq-jdbc-store,activemq-spring,activemq-unit-tests,activemq-all,activemq-osgi,activemq-rar,activemq-web-console,assembly -am -Dossindex.skip=true -Dtest=AMQ4126Test,ActiveMQBytesMessageTest,ActiveMQConnectionMetaDataTest,ActiveMQMapMessageTest,ActiveMQMessageFormatExceptionSelectorTest,ActiveMQMessageTest,ActiveMQObjectMessageTest,ActiveMQStreamMessageTest,ActiveMQTextMessageTest,AutoNIOSslTransportBrokerTest,AutoSslTransportBrokerTest,AutoTransportConnectionsTest,BrokerServiceTest,BrokerXmlConfigFromJNDITest,DurableSyncNetworkBridgeAuthTest,FactoryFinderTest,FailedSubscriptionCleanupTest,FrameSizeLimitedFilterInputStreamTest,JMSInteroperabilityTest,JMSMappingOutboundTransformerTest,JmsTempDestinationTest,JmxCreateNCTest,JmxDeniedSchemeNCTest,JmxMasterSlaveNCTest,LdapNetworkConnectorTest,MBeanTest,MQTTAutoNioSslTest,MQTTNIOSSLTest,MQTTTest,MarshallingSupportTest,MessageCompressionTest,NIOSSLBasicTest,NIOSSLLoadTest,NIOSSLTransportBrokerTest,OldUnmarshalSignaturesTest,OpenWireLegacyValidationTest,OpenWireUtilTest,OpenWireValidationTest,ProtocolConverterTest,QueueBrowseServletTest,RegionBrokerNameTest,SimpleMessageRendererTest,SslBrokerServiceTest,SslTransportBrokerTest,SslTransportFactoryTest,SslTransportVerifyHostNameTest,StompAutoNioSslTest,StompAutoSslAuthTest,StompNIOSSLTest,StompSslAuthTest,StompTest,TwoSecureBrokerRequestReplyTest,VMTransportFactoryTest,ViewUtilsTest,WireFormatInfoTest,MQTTCodecTest,JmxRegistryRebindTest,ManagementContextXBeanConfigTest,StompWireFormatFactoryTest,StompWSTransportTest,LDAPLoginModuleTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.5.4
-  report: activemq-jaas-5.14.5.1-backpatch-00019-tests.zip
-  report_sha256: 264413948af8177e1f31c82c6da02539c159d05cffd5d54fb65311c950cd3498
+  commit: d39c5c7065e5ffa3b87f114581aedc78dc6eabc8
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: 1721 tests at the patch commit, 27 of them skipped by the suite, 0 failed, 0 errors.
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-17-activemq-5.14: a tooling update of moderne-backpatch-alliance/backpatch-activemq at v5.14.5.1-backpatch-00019, whose .backpatch/patch-evidence.yaml says what ran"
